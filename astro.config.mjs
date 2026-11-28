@@ -1,5 +1,4 @@
-import { defineConfig } from "astro/config";
-
+import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
@@ -7,4 +6,19 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  fonts: [
+    {
+      name: "Inter",
+      cssVariable: "--font-inter",
+      provider: fontProviders.fontsource(),
+      weights: ["200 700"],
+    },
+    {
+      name: "Playfair Display",
+      cssVariable: "--font-playfair",
+      provider: fontProviders.fontsource(),
+      fallbacks: ["Gelasio", "Georgia", "Times New Roman", "serif"],
+      weights: ["400 900"],
+    },
+  ],
 });

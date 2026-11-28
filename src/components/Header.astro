@@ -1,0 +1,22 @@
+---
+const links = [
+  { name: "Home", href: "/" },
+  { name: "GitHub", href: "https://github.com/aryaveersr" },
+  { name: "Email", href: "mailto:me.aryaveer@gmail.com" },
+];
+---
+
+<header class="py-16">
+  <nav class="-ml-2 flex flex-wrap gap-1 sm:gap-x-6">
+    {
+      links.map((link) => (
+        <a
+          class="rounded-md px-2 py-1 tracking-wide transition-colors duration-200 hover:bg-zinc-200"
+          href={link.href}
+        >
+          {link.name}
+        </a>
+      ))
+    }
+  </nav>
+</header>

@@ -1,5 +1,7 @@
 ---
-import "../styles/global.css";
+import { Font } from "astro:assets";
+import "@styles/global.css";
+import Header from "@components/Header.astro";
 ---
 
 <!doctype html>
@@ -9,9 +11,16 @@ import "../styles/global.css";
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-playfair" preload />
     <slot name="head" />
   </head>
-  <body>
-    <slot />
+  <body class="bg-zinc-50 pb-16 text-zinc-800">
+    <div class="mx-auto max-w-3xl px-8">
+      <Header />
+      <main {...Astro.props}>
+        <slot />
+      </main>
+    </div>
   </body>
 </html>

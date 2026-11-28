@@ -1,10 +1,18 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@layouts/Layout.astro";
+import Heading from "@components/Heading.astro";
 ---
 
 <Layout>
   <Fragment slot="head">
     <title>AryaveerSR</title>
   </Fragment>
-  <p>Hello, world!</p>
+  <section class="flex flex-col gap-8">
+    <Heading>Hi, I'm Aryaveer!</Heading>
+    <p class="text-base/relaxed md:w-3/4">
+      I am an aspiring software developer from India. This is my corner on the
+      internet, where I hope to write stuff that might one day be useful to
+      someone.
+    </p>
+  </section>
 </Layout>
