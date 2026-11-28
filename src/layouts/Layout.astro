@@ -1,6 +1,6 @@
 ---
-import { Font } from "astro:assets";
 import "@styles/global.css";
+import { Font } from "astro:assets";
 import Header from "@components/Header.astro";
 ---
 
@@ -11,11 +11,38 @@ import Header from "@components/Header.astro";
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+
+    <!-- Fonts -->
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-playfair" preload />
+
+    <!-- Indicate that the website has a dark mode to the Dark Reader extension -->
+    <meta name="darkreader-lock" />
+
+    <!-- Load color theme -->
+    <script is:inline>
+      const html = document.documentElement;
+
+      const theme = (() => {
+        const savedPreference = localStorage?.getItem("theme") ?? "";
+        if (["dark", "light"].includes(savedPreference)) return savedPreference;
+
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      })();
+
+      if (theme === "light") html.classList.remove("dark");
+      else html.classList.add("dark");
+
+      window.localStorage.setItem("theme", theme);
+    </script>
+
     <slot name="head" />
   </head>
-  <body class="bg-zinc-50 pb-16 text-zinc-800">
+  <body
+    class="bg-zinc-50 pb-16 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+  >
     <div class="mx-auto max-w-3xl px-8">
       <Header />
       <main {...Astro.props}>

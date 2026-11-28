@@ -10,6 +10,9 @@ const { level = 1, class: classNames, ...rest } = Astro.props;
 const Tag = `h${level}` as const;
 ---
 
-<Tag {...rest} class={cn("font-serif text-5xl font-medium", classNames)}>
+<Tag
+  {...rest}
+  class={cn("font-serif text-5xl font-medium dark:text-zinc-200", classNames)}
+>
   <slot />
 </Tag>

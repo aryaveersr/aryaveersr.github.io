@@ -1,4 +1,6 @@
 ---
+import { Icon } from "astro-icon/components";
+
 const links = [
   { name: "Home", href: "/" },
   { name: "GitHub", href: "https://github.com/aryaveersr" },
@@ -6,12 +8,12 @@ const links = [
 ];
 ---
 
-<header class="py-16">
+<header class="flex items-center justify-between py-16 tracking-wide">
   <nav class="-ml-2 flex flex-wrap gap-1 sm:gap-x-6">
     {
       links.map((link) => (
         <a
-          class="rounded-md px-2 py-1 tracking-wide transition-colors duration-200 hover:bg-zinc-200"
+          class="rounded-md px-2 py-1 transition-colors duration-200 hover:bg-zinc-200 dark:hover:bg-zinc-700"
           href={link.href}
         >
           {link.name}
@@ -19,4 +21,21 @@ const links = [
       ))
     }
   </nav>
+  <button
+    id="theme-switch"
+    class="cursor-pointer rounded-full border border-zinc-200 p-2 transition-colors duration-200 hover:bg-zinc-200 dark:border-zinc-700 dark:hover:bg-zinc-700"
+  >
+    <Icon name="solar:sun-2-bold-duotone" class="dark:hidden" />
+    <Icon name="solar:moon-bold-duotone" class="hidden dark:block" />
+  </button>
 </header>
+
+<script>
+  const html = document.documentElement;
+  const switchBtn = document.getElementById("theme-switch")!;
+
+  switchBtn.addEventListener("click", () => {
+    const theme = html.classList.toggle("dark");
+    localStorage.setItem("theme", theme ? "dark" : "light");
+  });
+</script>
