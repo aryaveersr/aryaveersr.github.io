@@ -5,9 +5,8 @@ import icon from "astro-icon";
 
 export default defineConfig({
   site: "https://aryaveersr.github.io",
-
   vite: { plugins: [tailwindcss()] },
-
+  integrations: [icon()],
   fonts: [
     {
       name: "Inter",
@@ -23,6 +22,4 @@ export default defineConfig({
       weights: ["400 900"],
     },
   ],
-
-  integrations: [icon()],
 });

@@ -2,6 +2,15 @@
 import "@styles/global.css";
 import { Font } from "astro:assets";
 import Header from "@components/Header.astro";
+import type { HTMLAttributes } from "astro/types";
+
+type Props = {
+  title: string;
+  description: string;
+} & HTMLAttributes<"main">;
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -9,6 +18,8 @@ import Header from "@components/Header.astro";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
+
+    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
@@ -18,6 +29,10 @@ import Header from "@components/Header.astro";
 
     <!-- Indicate that the website has a dark mode to the Dark Reader extension -->
     <meta name="darkreader-lock" />
+
+    <!-- Title and description -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
 
     <!-- Load color theme -->
     <script is:inline>
@@ -37,6 +52,22 @@ import Header from "@components/Header.astro";
 
       window.localStorage.setItem("theme", theme);
     </script>
+
+    <!-- Analytics -->
+    <script
+      data-goatcounter="https://aryaveersr.goatcounter.com/count"
+      async
+      is:inline
+      src="//gc.zgo.at/count.js"></script>
+
+    <!-- Meta -->
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
 
     <slot name="head" />
   </head>
