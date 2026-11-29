@@ -1,9 +1,18 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import Heading from "@components/Heading.astro";
+import BlogIndex from "@components/BlogIndex.astro";
+import Link from "@components/Link.astro";
+import { getCollection } from "astro:content";
+
+const blog = await getCollection("blog");
 ---
 
-<Layout title="aryaveersr" description="Aspiring software developer from India">
+<Layout
+  title="aryaveersr"
+  description="Aspiring software developer from India"
+  class="flex flex-col gap-8"
+>
   <section class="flex flex-col gap-8">
     <Heading>Hi, I'm Aryaveer!</Heading>
     <p class="md:w-3/4">
@@ -11,5 +20,17 @@ import Heading from "@components/Heading.astro";
       internet, where I hope to write stuff that might one day be useful to
       someone.
     </p>
+  </section>
+
+  <section class="flex flex-col gap-4 py-8">
+    <Heading level={2} class="text-3xl">Latest blog posts</Heading>
+    <p>
+      Here are my thoughts on various topics and interesting tidbits I felt like
+      sharing.
+    </p>
+    <div class="py-4">
+      <BlogIndex blog={blog.slice(0, 10)} />
+    </div>
+    <Link href="/blog">View all posts</Link>
   </section>
 </Layout>
