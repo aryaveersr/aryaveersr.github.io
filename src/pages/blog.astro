@@ -1,0 +1,25 @@
+---
+import Heading from "@components/Heading.astro";
+import Layout from "@layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import BlogIndex from "@components/BlogIndex.astro";
+
+const blog = await getCollection("blog");
+---
+
+<Layout
+  title="Blog"
+  description="My thoughts on various topics and interesting tidbits I felt like sharing"
+>
+  <section class="flex flex-col gap-8">
+    <Heading>My Blog</Heading>
+    <p class="md:w-3/4">
+      Here are my thoughts on various topics and interesting tidbits I felt like
+      sharing.
+    </p>
+  </section>
+
+  <section class="py-8">
+    <BlogIndex {blog} />
+  </section>
+</Layout>

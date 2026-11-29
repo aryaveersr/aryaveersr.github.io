@@ -1,0 +1,67 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getCollection, render } from "astro:content";
+import Layout from "@layouts/Layout.astro";
+import Date from "@components/Date.astro";
+import Heading from "@components/Heading.astro";
+
+export const getStaticPaths = (async () => {
+  const blog = await getCollection("blog");
+
+  return blog.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dates = {
+  "Published on": post.data.date_published,
+  "Last modified on": post.data.date_modified,
+};
+---
+
+<Layout title={post.data.title} description={post.data.description}>
+  <section class="flex flex-col gap-8 pt-8 pb-12">
+    <!-- Title -->
+    <Heading id={post.id}>
+      {post.data.title}
+    </Heading>
+
+    <!-- Description -->
+    <p>{post.data.description}</p>
+
+    <!-- Dates -->
+    <div
+      class="grid w-fit grid-cols-[auto_auto_auto] font-mono text-sm text-zinc-500 dark:text-zinc-400"
+    >
+      {
+        Object.entries(dates)
+          .filter(([_, date]) => date !== undefined)
+          .map(([key, date]) => (
+            <div class="contents">
+              <span>{key}</span>
+              <span class="mr-4 ml-1">:</span>
+              <Date date={date!} />
+            </div>
+          ))
+      }
+    </div>
+
+    <!-- Separator -->
+    <div class="flex items-center gap-4">
+      <div class="h-px flex-1 rounded-full bg-current"></div>
+      <div class="h-0.5 w-0.5 rounded-full bg-current"></div>
+      <div class="h-0.5 w-0.5 rounded-full bg-current"></div>
+      <div class="h-0.5 w-0.5 rounded-full bg-current"></div>
+      <div class="h-px flex-1 rounded-full bg-current"></div>
+    </div>
+  </section>
+  <article
+    class="prose prose-zinc prose-p:leading-loose prose-headings:mt-12 prose-h2:text-3xl prose-h2:font-medium dark:prose-invert"
+  >
+    <Content />
+  </article>
+</Layout>
