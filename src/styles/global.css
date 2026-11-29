@@ -9,6 +9,25 @@
 }
 
 @layer base {
+  :focus-visible {
+    outline: 2px solid black;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: white;
+  }
+
+  ::selection {
+    color: white;
+    background-color: black;
+  }
+
+  .dark ::selection {
+    color: black;
+    background-color: white;
+  }
+
   h1,
   h2,
   h3,
