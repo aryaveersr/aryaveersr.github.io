@@ -14,7 +14,7 @@ const { blog } = Astro.props;
     blog.map(({ id, data: { title, description, date_published } }) => (
       <li>
         <a class="group" href={`/blog/${id}`}>
-          <div class="flex cursor-pointer flex-col gap-2 border-b border-b-zinc-200 p-4 transition-colors duration-200 group-hover:bg-zinc-100 group-active:bg-zinc-100 dark:border-b-zinc-700 dark:group-hover:bg-zinc-800 dark:group-active:bg-zinc-800">
+          <div class="flex flex-col gap-2 border-b border-b-zinc-200 p-4 transition-colors duration-200 group-hover:bg-zinc-100 group-active:bg-zinc-100 dark:border-b-zinc-700 dark:group-hover:bg-zinc-800 dark:group-active:bg-zinc-800">
             <div class="flex flex-wrap items-baseline justify-between gap-x-6">
               <span class="text-lg font-medium tracking-wider">{title}</span>
               <Date
