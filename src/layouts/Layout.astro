@@ -3,13 +3,14 @@ import "@styles/global.css";
 import { Font } from "astro:assets";
 import Header from "@components/Header.astro";
 import type { HTMLAttributes } from "astro/types";
+import { cn } from "@utils/cn";
 
 type Props = {
   title: string;
   description: string;
 } & HTMLAttributes<"main">;
 
-const { title, description } = Astro.props;
+const { title, description, class: classNames, ...rest } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -77,7 +78,7 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   >
     <div class="mx-auto max-w-3xl px-8">
       <Header />
-      <main {...Astro.props}>
+      <main class={cn("py-8", classNames)} {...rest}>
         <slot />
       </main>
     </div>

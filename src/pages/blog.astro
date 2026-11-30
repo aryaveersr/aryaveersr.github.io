@@ -10,6 +10,7 @@ const blog = await getCollection("blog");
 <Layout
   title="Blog"
   description="My thoughts on various topics and interesting tidbits I felt like sharing"
+  class="flex flex-col gap-8"
 >
   <section class="flex flex-col gap-8">
     <Heading>My Blog</Heading>
@@ -19,7 +20,7 @@ const blog = await getCollection("blog");
     </p>
   </section>
 
-  <section class="py-8">
+  <section>
     <BlogIndex {blog} />
   </section>
 </Layout>
