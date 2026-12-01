@@ -11,7 +11,9 @@ type Props = {
 } & HTMLAttributes<"main">;
 
 const { title, description, class: classNames, ...rest } = Astro.props;
+
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const rssFeedUrl = new URL("rss.xml", Astro.site);
 ---
 
 <!doctype html>
@@ -70,6 +72,14 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+
+    <!-- RSS Feed -->
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="aryaveersr's blog"
+      href={rssFeedUrl}
+    />
 
     <slot name="head" />
   </head>
